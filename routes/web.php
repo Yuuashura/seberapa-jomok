@@ -7,7 +7,7 @@ Route::get('/', [JomokController::class, 'index']);
 Route::post('/cek', [JomokController::class, 'cek']);
 Route::get('/api/cek-jomok/{nama?}', [JomokController::class, 'apiCek']);
 
-// Redirect jika akses /cek via GET
+// Redirect jik   a akses /cek via GET
 Route::get('/cek', function () {
     return redirect('/')->with('info', 'Silakan masukkan nama terlebih dahulu!');
 });
