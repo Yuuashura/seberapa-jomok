@@ -1,21 +1,74 @@
 {
-    "version": 2,
-    "framework": null,
-    "functions": {
-        "api/index.php": {
-            "runtime": "vercel-php@0.6.0"
-        }
-    },
-    "routes": [
-        {
-            "src": "/(.*)",
-            "dest": "/api/index.php"
-        }
-    ],
-    "env": {
-        "APP_ENV": "production",
-        "APP_DEBUG": "true",
-        "APP_URL": "https://your-project-name.vercel.app",
-        "APP_KEY": "base64:MasukkanAppKeyKamuDiSini"
+  "version": 2,
+  "functions": {
+    "api/index.php": {
+      "maxDuration": 10,
+      "memory": 1024
     }
+  },
+  "routes": [
+    {
+      "src": "/favicon.ico",
+      "dest": "/public/favicon.ico"
+    },
+    {
+      "src": "/robots.txt",
+      "dest": "/public/robots.txt"
+    },
+    {
+      "src": "/sitemap.xml",
+      "dest": "/public/sitemap.xml"
+    },
+    {
+      "src": "/(.*\.(css|js|jpg|jpeg|png|gif|ico|svg|woff|woff2|ttf|eot|otf))",
+      "dest": "/public/$1"
+    },
+    {
+      "src": "/images/(.*)",
+      "dest": "/public/images/$1"
+    },
+    {
+      "src": "/storage/(.*)",
+      "dest": "/public/storage/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/api/index.php",
+      "headers": {
+        "Cache-Control": "no-cache, no-store, must-revalidate",
+        "Pragma": "no-cache",
+        "Expires": "0"
+      }
+    }
+  ],
+  "env": {
+    "APP_ENV": "production",
+    "APP_DEBUG": "false",
+    "APP_URL": "https://seberapa-jomok.vercel.app",
+    "APP_KEY": "base64:your_random_32_char_string_here",
+    
+    "LOG_CHANNEL": "stderr",
+    
+    "SESSION_DRIVER": "cookie",
+    "SESSION_LIFETIME": "120",
+    
+    "CACHE_DRIVER": "array",
+    "QUEUE_CONNECTION": "sync"
+  },
+  "builds": [
+    {
+      "src": "api/index.php",
+      "use": "@vercel/php"
+    },
+    {
+      "src": "public/**",
+      "use": "@vercel/static"
+    }
+  ],
+  "build": {
+    "env": {
+      "COMPOSER_FLAGS": "--no-dev --optimize-autoloader"
+    }
+  },
+  "regions": ["sin1"]
 }
