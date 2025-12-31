@@ -20,7 +20,7 @@
       "dest": "/public/sitemap.xml"
     },
     {
-      "src": "/(.*\.(css|js|jpg|jpeg|png|gif|ico|svg|woff|woff2|ttf|eot|otf))",
+      "src": "/(.*\\.(css|js|jpg|jpeg|png|gif|ico|svg|woff|woff2|ttf|eot|otf))",
       "dest": "/public/$1"
     },
     {
@@ -44,8 +44,8 @@
   "env": {
     "APP_ENV": "production",
     "APP_DEBUG": "false",
-    "APP_URL": "https://seberapa-jomok.vercel.app",
-    "APP_KEY": "base64:your_random_32_char_string_here",
+    "APP_URL": "https://cek-jomok.vercel.app",
+    "APP_KEY": "base64:5vZ1bKq9Qw8rT3yU7iH2jM4nB6cX8zV0d",
     
     "LOG_CHANNEL": "stderr",
     
